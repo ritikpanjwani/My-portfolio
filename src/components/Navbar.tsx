@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 
 interface NavItem {
   label: string;
@@ -11,14 +11,16 @@ const navItems: NavItem[] = [
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Credentials', href: '#credentials' },
   { label: 'Journey', href: '#journey' },
   { label: 'Contact', href: '#contact' },
 ];
 
+const RESUME_URL = '/Ritik_Panjwani_Resume.pdf';
+
 export const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showResumeModal, setShowResumeModal] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -38,7 +40,6 @@ export const Navbar: React.FC = () => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
-        setShowResumeModal(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -61,11 +62,9 @@ export const Navbar: React.FC = () => {
     setMobileMenuOpen(false);
 
     if (isHome) {
-      // Just let native anchor link work smoothly with our scroll-padding-top
       return;
     }
 
-    // If on a project page, navigate home with hash
     e.preventDefault();
     navigate(`/${href}`);
   };
@@ -120,7 +119,7 @@ export const Navbar: React.FC = () => {
             style={{
               display: 'none',
               alignItems: 'center',
-              gap: '28px',
+              gap: '24px',
             }}
             className="desktop-nav"
             aria-label="Main Navigation"
@@ -144,20 +143,22 @@ export const Navbar: React.FC = () => {
               </a>
             ))}
 
-            {/* Resume Button / Modal Trigger */}
-            <button
-              onClick={() => setShowResumeModal(true)}
+            {/* Direct Resume PDF Link */}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="btn btn-secondary"
               style={{
                 padding: '8px 16px',
                 fontSize: '0.8125rem',
                 fontFamily: 'var(--font-mono)',
               }}
-              aria-label="View Resume Status"
+              aria-label="Open Ritik Panjwani Resume PDF"
             >
-              <FileText size={14} style={{ color: 'var(--accent-primary)' }} />
+              <Download size={14} style={{ color: 'var(--accent-primary)' }} />
               <span>Resume</span>
-            </button>
+            </a>
           </nav>
 
           {/* Mobile Menu Toggle Button */}
@@ -200,10 +201,11 @@ export const Navbar: React.FC = () => {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
+            overflowY: 'auto',
           }}
           aria-label="Mobile Navigation Menu"
         >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             <span
               style={{
                 fontFamily: 'var(--font-mono)',
@@ -222,7 +224,7 @@ export const Navbar: React.FC = () => {
                 href={isHome ? item.href : `/${item.href}`}
                 onClick={(e) => handleNavClick(e, item.href)}
                 style={{
-                  fontSize: '1.75rem',
+                  fontSize: '1.5rem',
                   fontWeight: 600,
                   color: 'var(--text-primary)',
                   letterSpacing: '-0.02em',
@@ -248,117 +250,24 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div style={{ paddingTop: '24px' }}>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setShowResumeModal(true);
-              }}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
               className="btn btn-primary"
               style={{ width: '100%' }}
             >
-              <FileText size={16} />
-              <span>Resume Details</span>
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Resume Placeholder Modal with transparent information */}
-      {showResumeModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="resume-modal-title"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.8)',
-            backdropFilter: 'blur(8px)',
-            zIndex: 200,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '20px',
-          }}
-          onClick={() => setShowResumeModal(false)}
-        >
-          <div
-            style={{
-              backgroundColor: 'var(--surface-elevated)',
-              border: '1px solid var(--border-subtle)',
-              borderRadius: 'var(--radius-lg)',
-              maxWidth: '480px',
-              width: '100%',
-              padding: '28px',
-              position: 'relative',
-              boxShadow: '0 20px 40px rgba(0, 0, 0, 0.6)',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              onClick={() => setShowResumeModal(false)}
-              style={{
-                position: 'absolute',
-                top: '18px',
-                right: '18px',
-                color: 'var(--text-muted)',
-                padding: '6px',
-              }}
-              aria-label="Close dialog"
-            >
-              <X size={20} />
-            </button>
-
-            <div
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.75rem',
-                color: 'var(--accent-primary)',
-                letterSpacing: '0.12em',
-                textTransform: 'uppercase',
-                marginBottom: '8px',
-              }}
-            >
-              Resume Status
-            </div>
-
-            <h3 id="resume-modal-title" style={{ fontSize: '1.25rem', fontWeight: 600, marginBottom: '12px' }}>
-              Curriculum Vitae
-            </h3>
-
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9375rem', lineHeight: 1.6, marginBottom: '20px' }}>
-              Formal PDF resume is available upon direct request or via LinkedIn. Ritik is currently pursuing his Master
-              of Computer Applications (MCA) at VESIT Mumbai (2025–2027) with a BCA from G H Raisoni University.
-            </p>
-
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '10px',
-              }}
-            >
-              <a
-                href="https://www.linkedin.com/in/ritik-panjwani-b539b5430/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-                style={{ width: '100%' }}
-              >
-                <span>Connect on LinkedIn</span>
-                <ArrowUpRight size={16} />
-              </a>
-              <button onClick={() => setShowResumeModal(false)} className="btn btn-secondary" style={{ width: '100%' }}>
-                <span>Close</span>
-              </button>
-            </div>
+              <Download size={16} />
+              <span>Download Resume (PDF)</span>
+            </a>
           </div>
         </div>
       )}
 
       {/* Style overrides for responsive navigation display */}
       <style>{`
-        @media (min-width: 769px) {
+        @media (min-width: 860px) {
           .desktop-nav {
             display: flex !important;
           }

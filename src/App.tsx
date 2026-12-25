@@ -8,6 +8,7 @@ export const App: React.FC = () => {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/projects/jarvis-s-vision" element={<Navigate to="/projects/s-vision" replace />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
         {/* Fallback route */}
         <Route path="*" element={<Navigate to="/" replace />} />

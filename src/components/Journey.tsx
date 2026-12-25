@@ -7,12 +7,12 @@ export const Journey: React.FC = () => {
     <section id="journey" className="section-padding" aria-label="Education & Academic Journey">
       <div className="container">
         {/* Header */}
-        <div style={{ marginBottom: '52px' }}>
+        <div style={{ marginBottom: '48px' }}>
           <div className="section-eyebrow">Academic Foundation</div>
-          <h2 className="section-title">Education & Milestones</h2>
+          <h2 className="section-title">Education</h2>
           <p className="section-description">
-            My formal computer applications training, providing the theoretical and practical underpinnings for
-            software architecture, system design, and continuous technical growth.
+            Formal computer applications training grounding my work in algorithms, database systems, and full-stack
+            software engineering.
           </p>
         </div>
 
@@ -20,7 +20,7 @@ export const Journey: React.FC = () => {
         <div
           style={{
             position: 'relative',
-            maxWidth: '840px',
+            maxWidth: '860px',
             margin: '0 auto',
             paddingLeft: '32px',
           }}
@@ -37,9 +37,9 @@ export const Journey: React.FC = () => {
             }}
           />
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '36px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
             {educationList.map((item) => {
-              const isCurrent = item.currentStatus === 'Currently Enrolled';
+              const isCurrent = item.id === 'mca-vesit';
 
               return (
                 <div
@@ -73,14 +73,14 @@ export const Journey: React.FC = () => {
                       transition: 'border-color var(--transition-normal)',
                     }}
                   >
-                    {/* Period & Status */}
+                    {/* Period, Year & CGPA */}
                     <div
                       style={{
                         display: 'flex',
                         flexWrap: 'wrap',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        gap: '12px',
+                        gap: '10px',
                         marginBottom: '12px',
                       }}
                     >
@@ -98,14 +98,23 @@ export const Journey: React.FC = () => {
                         <span>{item.period}</span>
                       </div>
 
-                      {item.currentStatus && (
-                        <span
-                          className={`badge ${isCurrent ? 'badge-accent' : ''}`}
-                          style={{ fontSize: '0.6875rem' }}
-                        >
-                          {item.currentStatus}
-                        </span>
-                      )}
+                      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+                        {item.yearLabel && (
+                          <span className="badge" style={{ fontSize: '0.6875rem' }}>
+                            {item.yearLabel}
+                          </span>
+                        )}
+                        {item.cgpa && (
+                          <span className="badge badge-accent" style={{ fontSize: '0.75rem', fontWeight: 600 }}>
+                            CGPA: {item.cgpa}
+                          </span>
+                        )}
+                        {!item.cgpa && item.currentStatus && (
+                          <span className="badge" style={{ fontSize: '0.6875rem' }}>
+                            {item.currentStatus}
+                          </span>
+                        )}
+                      </div>
                     </div>
 
                     {/* Degree & Institution */}
@@ -129,7 +138,7 @@ export const Journey: React.FC = () => {
                         gap: '12px',
                         fontSize: '0.875rem',
                         color: 'var(--text-secondary)',
-                        marginBottom: '16px',
+                        marginBottom: '14px',
                       }}
                     >
                       <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{item.institution}</span>
@@ -146,7 +155,7 @@ export const Journey: React.FC = () => {
                         fontSize: '0.875rem',
                         color: 'var(--text-secondary)',
                         lineHeight: 1.6,
-                        marginBottom: '18px',
+                        marginBottom: '16px',
                       }}
                     >
                       {item.description}

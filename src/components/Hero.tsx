@@ -1,5 +1,5 @@
 import React, { Suspense } from 'react';
-import { ArrowDown, ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Code2, Download, Mail } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 // Lazy-load the 3D scene so initial text and layout render instantly without blocking
@@ -87,11 +87,11 @@ export const Hero: React.FC = () => {
                 style={{
                   fontFamily: 'var(--font-mono)',
                   fontSize: '0.8125rem',
-                  letterSpacing: '0.06em',
+                  letterSpacing: '0.05em',
                   color: 'var(--text-secondary)',
                 }}
               >
-                Ritik Panjwani • Full-Stack Developer & MCA Student
+                Ritik Panjwani • Full-Stack &amp; AI Systems Developer
               </span>
             </div>
 
@@ -121,15 +121,15 @@ export const Hero: React.FC = () => {
             {/* Supporting Copy */}
             <p
               style={{
-                fontSize: 'clamp(1.05rem, 1.8vw, 1.2rem)',
+                fontSize: 'clamp(1.02rem, 1.7vw, 1.15rem)',
                 lineHeight: 1.65,
                 color: 'var(--text-secondary)',
                 marginBottom: '36px',
-                maxWidth: '540px',
+                maxWidth: '560px',
               }}
             >
-              I build digital products that bring thoughtful ideas to life, combining engineering fundamentals with
-              curiosity and experimentation.
+              MCA student at VESIT Mumbai with hands-on experience in full-stack development using Python, FastAPI,
+              React, and PostgreSQL—building secure REST APIs and integrating AI-powered systems.
             </p>
 
             {/* CTA Buttons */}
@@ -137,15 +137,25 @@ export const Hero: React.FC = () => {
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '14px',
-                marginBottom: '40px',
+                gap: '12px',
+                marginBottom: '36px',
               }}
             >
               <a href="#work" className="btn btn-primary" aria-label="Explore my work">
                 <span>Explore my work</span>
                 <ArrowDown size={16} />
               </a>
-              <a href="#about" className="btn btn-secondary" aria-label="Learn more about me">
+              <a
+                href="/Ritik_Panjwani_Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+                aria-label="Download Ritik Panjwani Resume PDF"
+              >
+                <Download size={16} style={{ color: 'var(--accent-primary)' }} />
+                <span>Resume PDF</span>
+              </a>
+              <a href="#about" className="btn btn-ghost" aria-label="Learn more about me">
                 <span>About me</span>
               </a>
             </div>
@@ -154,8 +164,9 @@ export const Hero: React.FC = () => {
             <div
               style={{
                 display: 'flex',
+                flexWrap: 'wrap',
                 alignItems: 'center',
-                gap: '18px',
+                gap: '14px',
                 paddingTop: '20px',
                 borderTop: '1px solid var(--border-subtle)',
               }}
@@ -169,7 +180,7 @@ export const Hero: React.FC = () => {
                   color: 'var(--text-muted)',
                 }}
               >
-                Find me on
+                Connect
               </span>
 
               <a
@@ -210,6 +221,23 @@ export const Hero: React.FC = () => {
                 <LinkedinIcon size={16} />
                 <span>LinkedIn</span>
                 <ArrowUpRight size={13} style={{ opacity: 0.6 }} />
+              </a>
+
+              <a
+                href="mailto:ritikpanjwani121@gmail.com"
+                className="btn-ghost"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 10px',
+                  borderRadius: 'var(--radius-sm)',
+                  fontSize: '0.875rem',
+                }}
+                aria-label="Email Ritik Panjwani"
+              >
+                <Mail size={16} />
+                <span>Email</span>
               </a>
             </div>
           </div>
@@ -277,17 +305,21 @@ export const Hero: React.FC = () => {
           zIndex: 2,
           paddingTop: '20px',
           display: 'flex',
+          flexWrap: 'wrap',
           justifyContent: 'space-between',
           alignItems: 'center',
+          gap: '12px',
           fontSize: '0.8125rem',
           color: 'var(--text-muted)',
           fontFamily: 'var(--font-mono)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
           <span style={{ color: 'var(--accent-primary)' }}>VESIT Mumbai</span>
           <span>•</span>
-          <span>MCA Candidate 2025–2027</span>
+          <span>MCA 2nd Year (CGPA 9.28)</span>
+          <span>•</span>
+          <span>Mumbai, India</span>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>

@@ -1,11 +1,31 @@
 import React from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+const footerNavItems = [
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Credentials', href: '#credentials' },
+  { label: 'Journey', href: '#journey' },
+  { label: 'Contact', href: '#contact' },
+];
+
 export const Footer: React.FC = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === '/';
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (isHome) return;
+    e.preventDefault();
+    navigate(`/${href}`);
   };
 
   return (
@@ -43,7 +63,7 @@ export const Footer: React.FC = () => {
               RITIK PANJWANI
             </div>
             <div style={{ fontSize: '0.8125rem', color: 'var(--text-muted)' }}>
-              MCA Candidate @ VESIT Mumbai • Full-Stack Developer
+              MCA @ VESIT Mumbai • Full-Stack &amp; AI Systems Developer
             </div>
           </div>
 
@@ -51,27 +71,25 @@ export const Footer: React.FC = () => {
           <div
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
               gap: '20px',
               fontFamily: 'var(--font-mono)',
               fontSize: '0.8125rem',
             }}
           >
-            <a href="#about" style={{ color: 'var(--text-muted)' }} onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--accent-primary)')} onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}>
-              About
-            </a>
-            <a href="#work" style={{ color: 'var(--text-muted)' }} onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--accent-primary)')} onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}>
-              Work
-            </a>
-            <a href="#skills" style={{ color: 'var(--text-muted)' }} onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--accent-primary)')} onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}>
-              Skills
-            </a>
-            <a href="#journey" style={{ color: 'var(--text-muted)' }} onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--accent-primary)')} onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}>
-              Journey
-            </a>
-            <a href="#contact" style={{ color: 'var(--text-muted)' }} onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--accent-primary)')} onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}>
-              Contact
-            </a>
+            {footerNavItems.map((item) => (
+              <a
+                key={item.label}
+                href={isHome ? item.href : `/${item.href}`}
+                onClick={(e) => handleNavClick(e, item.href)}
+                style={{ color: 'var(--text-muted)' }}
+                onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--accent-primary)')}
+                onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
 
           {/* Back to top button */}
@@ -121,10 +139,19 @@ export const Footer: React.FC = () => {
           }}
         >
           <div>
-            © {CURRENT_YEAR} Ritik Panjwani. Built with React, TypeScript & Three.js.
+            © {CURRENT_YEAR} Ritik Panjwani. Built with React, TypeScript &amp; Three.js.
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px' }}>
+            <a
+              href="mailto:ritikpanjwani121@gmail.com"
+              style={{ color: 'var(--text-muted)' }}
+              onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--accent-primary)')}
+              onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = 'var(--text-muted)')}
+            >
+              ritikpanjwani121@gmail.com
+            </a>
+            <span>•</span>
             <a
               href="https://github.com/ritikpanjwani"
               target="_blank"

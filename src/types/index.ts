@@ -1,11 +1,18 @@
+export interface ProjectScreenshot {
+  caption: string;
+  src: string;
+}
+
 export interface Project {
   id: string;
   slug: string;
   number: string;
   title: string;
+  subtitle: string;
   category: string;
+  duration: string;
   tagline: string;
-  status: 'In Progress' | 'Experimental' | 'Active Exploration';
+  status: 'Live Beta' | 'Completed' | 'In Progress';
   summary: string;
   problem: string;
   intendedUsers: string;
@@ -19,21 +26,25 @@ export interface Project {
     role: string;
   }[];
   implementedFeatures: string[];
-  plannedMilestones: string[];
   engineeringChallenges: string[];
   lessonsLearned: string[];
+  plannedMilestones?: string[];
   githubUrl?: string;
   liveDemoUrl?: string;
+  screenshots?: ProjectScreenshot[];
+  screenshotsNote?: string;
+}
+
+export interface SkillItem {
+  name: string;
+  projects?: ('CoRoomies' | 'S-VISION')[];
+  note?: string;
 }
 
 export interface SkillCategory {
   title: string;
   description: string;
-  skills: {
-    name: string;
-    type: 'Core / Applied' | 'Learning / Exploring';
-    note?: string;
-  }[];
+  skills: SkillItem[];
 }
 
 export interface EducationItem {
@@ -43,6 +54,26 @@ export interface EducationItem {
   location: string;
   period: string;
   currentStatus?: string;
+  yearLabel?: string;
+  cgpa?: string;
   description: string;
   highlights: string[];
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  event: string;
+  institution: string;
+  project: string;
+  date: string;
+  description: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  badge?: string;
+  description: string;
 }

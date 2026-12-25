@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
-import { Mail, ArrowUpRight, Copy, Check, MessageSquare } from 'lucide-react';
+import { Mail, ArrowUpRight, Copy, Check, Download, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
-export const Contact: React.FC = () => {
-  const [copiedType, setCopiedType] = useState<string | null>(null);
+const EMAIL = 'ritikpanjwani121@gmail.com';
+const RESUME_URL = '/Ritik_Panjwani_Resume.pdf';
 
-  const copyToClipboard = (text: string, type: string) => {
-    navigator.clipboard.writeText(text);
-    setCopiedType(type);
-    setTimeout(() => setCopiedType(null), 2400);
+export const Contact: React.FC = () => {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const copyEmail = () => {
+    navigator.clipboard?.writeText(EMAIL).then(() => {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2400);
+    });
   };
 
   return (
@@ -19,7 +23,7 @@ export const Contact: React.FC = () => {
             backgroundColor: 'var(--surface-elevated)',
             border: '1px solid var(--border-subtle)',
             borderRadius: 'var(--radius-lg)',
-            padding: '48px 36px',
+            padding: 'clamp(28px, 4vw, 48px)',
             position: 'relative',
             overflow: 'hidden',
           }}
@@ -69,33 +73,51 @@ export const Contact: React.FC = () => {
                   fontSize: '1.0625rem',
                   lineHeight: 1.7,
                   color: 'var(--text-secondary)',
-                  marginBottom: '32px',
+                  marginBottom: '28px',
                   maxWidth: '540px',
                 }}
               >
-                I'm always interested in thoughtful projects, creative collaborations, internships, and opportunities
-                to build something useful. Let's start a conversation.
+                Open to software engineering internships, full-stack &amp; Python backend roles, and technical
+                collaborations. Reach out directly via email or connect on LinkedIn and GitHub.
               </p>
 
-              {/* Verified Primary Channel Note */}
+              {/* Location & Resume CTA */}
               <div
                 style={{
                   display: 'flex',
+                  flexWrap: 'wrap',
                   alignItems: 'center',
-                  gap: '12px',
-                  padding: '14px 18px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'var(--bg-primary)',
-                  border: '1px solid var(--border-subtle)',
-                  maxWidth: '520px',
+                  gap: '14px',
                 }}
               >
-                <MessageSquare size={18} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
-                <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)' }}>
-                  Fastest response channel: Reach out directly via{' '}
-                  <strong style={{ color: 'var(--text-primary)' }}>LinkedIn messaging</strong> or review active code on{' '}
-                  <strong style={{ color: 'var(--text-primary)' }}>GitHub</strong>.
-                </span>
+                <a
+                  href={RESUME_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  aria-label="Download Ritik Panjwani Resume PDF"
+                >
+                  <Download size={16} />
+                  <span>Download Resume (PDF)</span>
+                </a>
+
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    padding: '10px 14px',
+                    borderRadius: 'var(--radius-md)',
+                    backgroundColor: 'var(--bg-primary)',
+                    border: '1px solid var(--border-subtle)',
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.8125rem',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <MapPin size={14} style={{ color: 'var(--accent-primary)' }} />
+                  <span>Mumbai, India</span>
+                </div>
               </div>
             </div>
 
@@ -108,6 +130,81 @@ export const Contact: React.FC = () => {
                 gap: '14px',
               }}
             >
+              {/* Email Card with Mailto & Copy */}
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                  padding: '18px 22px',
+                  borderRadius: 'var(--radius-md)',
+                  backgroundColor: 'var(--bg-primary)',
+                  border: '1px solid var(--border-accent)',
+                  flexWrap: 'wrap',
+                }}
+              >
+                <a
+                  href={`mailto:${EMAIL}`}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '14px',
+                    minWidth: 0,
+                    flex: 1,
+                  }}
+                  aria-label={`Email Ritik Panjwani at ${EMAIL}`}
+                >
+                  <Mail size={20} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: '0.9375rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                      Email Directly
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.78rem',
+                        color: 'var(--accent-primary)',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                      }}
+                    >
+                      {EMAIL}
+                    </div>
+                  </div>
+                </a>
+
+                <button
+                  onClick={copyEmail}
+                  style={{
+                    padding: '7px 12px',
+                    borderRadius: 'var(--radius-sm)',
+                    backgroundColor: 'var(--surface-secondary)',
+                    border: '1px solid var(--border-subtle)',
+                    fontSize: '0.75rem',
+                    fontFamily: 'var(--font-mono)',
+                    color: copiedEmail ? 'var(--accent-primary)' : 'var(--text-secondary)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    flexShrink: 0,
+                  }}
+                  aria-label="Copy email address to clipboard"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check size={12} style={{ color: 'var(--accent-primary)' }} />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={12} />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
               {/* LinkedIn Card */}
               <a
                 href="https://www.linkedin.com/in/ritik-panjwani-b539b5430/"
@@ -185,60 +282,6 @@ export const Contact: React.FC = () => {
                 </div>
                 <ArrowUpRight size={18} style={{ color: 'var(--text-muted)' }} />
               </a>
-
-              {/* Transparent Email Placeholder Card */}
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: '18px 22px',
-                  borderRadius: 'var(--radius-md)',
-                  backgroundColor: 'var(--bg-primary)',
-                  border: '1px dashed var(--border-subtle)',
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                  <Mail size={20} style={{ color: 'var(--text-muted)' }} />
-                  <div>
-                    <div style={{ fontSize: '0.875rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                      Email Inquiries
-                    </div>
-                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.6875rem', color: 'var(--text-muted)' }}>
-                      [ADD_PROFESSIONAL_EMAIL] • Reach via LinkedIn
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => copyToClipboard('https://www.linkedin.com/in/ritik-panjwani-b539b5430/', 'linkedin')}
-                  style={{
-                    padding: '6px 12px',
-                    borderRadius: 'var(--radius-sm)',
-                    backgroundColor: 'var(--surface-secondary)',
-                    border: '1px solid var(--border-subtle)',
-                    fontSize: '0.75rem',
-                    fontFamily: 'var(--font-mono)',
-                    color: copiedType === 'linkedin' ? 'var(--accent-primary)' : 'var(--text-secondary)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                  }}
-                  aria-label="Copy LinkedIn Profile link to clipboard"
-                >
-                  {copiedType === 'linkedin' ? (
-                    <>
-                      <Check size={12} style={{ color: 'var(--accent-primary)' }} />
-                      <span>Copied!</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={12} />
-                      <span>Copy Link</span>
-                    </>
-                  )}
-                </button>
-              </div>
             </div>
           </div>
         </div>

@@ -5,6 +5,7 @@ import { Hero } from '../components/Hero';
 import { About } from '../components/About';
 import { ProjectShowcase } from '../components/ProjectShowcase';
 import { Skills } from '../components/Skills';
+import { Credentials } from '../components/Credentials';
 import { Journey } from '../components/Journey';
 import { Contact } from '../components/Contact';
 import { Footer } from '../components/Footer';
@@ -13,7 +14,7 @@ export const Home: React.FC = () => {
   const { hash } = useLocation();
 
   useEffect(() => {
-    document.title = 'Ritik Panjwani | Creative Developer & Full-Stack Engineer';
+    document.title = 'Ritik Panjwani | Full-Stack & AI Systems Developer';
 
     if (hash) {
       const element = document.querySelector(hash);
@@ -35,6 +36,7 @@ export const Home: React.FC = () => {
         <About />
         <ProjectShowcase />
         <Skills />
+        <Credentials />
         <Journey />
         <Contact />
       </main>
